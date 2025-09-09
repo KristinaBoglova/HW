@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Пазл-ДЗ</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f0f0f0; }
+    h1 { margin-top: 20px; }
+    .puzzle { display: grid; grid-template-columns: repeat(3, 100px); grid-gap: 5px; justify-content: center; margin: 20px auto; }
+    .piece { width: 100px; height: 100px; background: #ccc; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: default; }
+    .hidden { background: #444; color: #444; }
+    .question-box { margin: 20px auto; padding: 20px; background: #fff; border-radius: 12px; width: 300px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    button { display: block; width: 100%; margin: 5px 0; padding: 10px; border: none; border-radius: 8px; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .correct { background: #4caf50; color: #fff; }
+    .wrong { background: #f44336; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Собери пазл!</h1>
+  <div class="puzzle" id="puzzle">
+    <div class="piece hidden" id="p1">1</div>
+    <div class="piece hidden" id="p2">2</div>
+    <div class="piece hidden" id="p3">3</div>
+    <div class="piece hidden" id="p4">4</div>
+    <div class="piece hidden" id="p5">5</div>
+    <div class="piece hidden" id="p6">6</div>
+  </div>
+
+  <div class="question-box" id="question-box">
+    <p id="question">Нажми «Начать», чтобы получить первый вопрос</p>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()">Начать</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "<img src='img/q1.png' width='250'>",
+        answers: ["<img src='img/a1.png' width='250'>", "<img src='img/a2.png' width='250'>", "<img src='img/a3.png' width='250'>"],
+        correct: 0,
+        piece: "p1"
+      },
+      {
+        q: "<img src='img/q2.png' width='250'>",
+        answers: ["<img src='img/a4.png' width='250'>", "<img src='img/a5.png' width='250'>", "<img src='img/a6.png' width='250'>"],
+        correct: 1,
+        piece: "p2"
+      },
+      {
+        q: "<img src='img/q3.png' width='250'>",
+        answers: ["<img src='img/a7.png' width='250'>", "<img src='img/a8.png' width='250'>", "<img src='img/a9.png' width='250'>"],
+        correct: 1,
+        piece: "p3"
+      },
+      {
+        q: "<img src='img/q4.png' width='250'>",
+        answers: ["<img src='img/a10.png' width='250'>", "<img src='img/a11.png' width='250'>", "<img src='img/a12.png' width='250'>"],
+        correct: 2,
+        piece: "p4"
+      },
+      {
+        q: "<img src='img/q5.png' width='250'>",
+        answers: ["<img src='img/a13.png' width='250'>", "<img src='img/a14.png' width='250'>", "<img src='img/a15.png' width='250'>"],
+        correct: 1,
+        piece: "p5"
+      },
+      {
+        q: "<img src='img/q6.png' width='250'>",
+        answers: ["<img src='img/a16.png' width='250'>", "<img src='img/a17.png' width='250'>", "<img src='img/a18.png' width='250'>"],
+        correct: 0,
+        piece: "p6"
+      }
+    ];
+
+    let current = -1;
+    function nextQuestion() {
+      current++;
+      if (current >= questions.length) {
+        document.getElementById("question").innerText = "Поздравляю! У тебя получилось заработать мем в свою копилочку с мемами! ";
+        document.getElementById("answers").innerHTML = `<img src='img/p.png' width='250'>`;
+        return;
+      }
+      const q = questions[current];
+      document.getElementById("question").innerHTML = q.q;
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      q.answers.forEach((ans, idx) => {
+        const btn = document.createElement("button");
+        btn.innerHTML = ans;
+        btn.onclick = () => checkAnswer(idx, q);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(idx, q) {
+      if (idx === q.correct) {
+        document.getElementById(q.piece).classList.remove("hidden");
+        alert("Правильно!");
+        nextQuestion();
+      } else {
+        alert("Неправильно, попробуй ещё!");
+      }
+    }
+  </script>
+</body>
+</html>
